@@ -1,0 +1,13 @@
+{
+  "existingUser": {
+    "name": "Huzaifa Khalid",
+    "email": "huzafakhaled2233@gmail.com",
+    "password": "1234567890"
+  },
+
+  "invalidUser": {
+    "name": "",
+    "email": "huzafakhaled2233@gmail.com",
+    "password": "passworfd"
+  }
+}
