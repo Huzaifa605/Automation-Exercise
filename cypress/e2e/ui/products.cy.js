@@ -39,7 +39,9 @@ describe('Products', () => {
         ProductDetailPage.name().should(haveTrimmedText(listName.trim()))
       })
 
-    ProductDetailPage.price().invoke('text').should('match', /Rs\. \d+/)
+    ProductDetailPage.price()
+      .invoke('text')
+      .should('match', /Rs\. \d+/)
     ProductDetailPage.category().should('be.visible')
     ProductDetailPage.availability().should('be.visible')
     ProductDetailPage.condition().should('be.visible')

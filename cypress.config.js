@@ -1,7 +1,19 @@
 const { defineConfig } = require('cypress')
 
 module.exports = defineConfig({
+  reporter: 'cypress-mochawesome-reporter',
+  reporterOptions: {
+    reportDir: 'cypress/reports',
+    reportPageTitle: 'Automation Exercise - Test Report',
+    charts: true,
+    embeddedScreenshots: true,
+    inlineAssets: true,
+    saveAllAttempts: false,
+  },
   e2e: {
+    setupNodeEvents(on) {
+      require('cypress-mochawesome-reporter/plugin')(on)
+    },
     baseUrl: 'https://automationexercise.com',
     specPattern: 'cypress/e2e/**/*.cy.js',
     viewportWidth: 1366,

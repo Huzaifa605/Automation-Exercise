@@ -1,3 +1,4 @@
+import 'cypress-mochawesome-reporter/register'
 import './commands'
 
 // Ignore errors thrown by blocked third-party ad scripts; anything else still fails the test.
