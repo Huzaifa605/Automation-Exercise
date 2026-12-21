@@ -9,7 +9,20 @@ const ProductsPage = {
   cardName: (id) => card(id).find('p'),
   cardPrice: (id) => card(id).find('h2'),
 
+  searchInput: () => cy.get('#search_product'),
+  searchButton: () => cy.get('#submit_search'),
+  searchedHeading: () => cy.contains('h2.title', 'Searched Products'),
+
   cartModal: () => cy.get('#cartModal'),
+
+  search(term) {
+    this.searchInput().type(term)
+    this.searchButton().click()
+  },
+
+  viewProduct(id) {
+    cy.get(`.features_items a[href="/product_details/${id}"]`).click()
+  },
 
   addToCart(id) {
     cy.get(`.productinfo a.add-to-cart[data-product-id="${id}"]`).click()

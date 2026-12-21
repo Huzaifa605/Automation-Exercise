@@ -1,6 +1,7 @@
-import { cartProductIds } from '../../fixtures/products.json'
-import { haveTrimmedText } from '../../support/utils/text'
+import { cartProductIds, detailProductId, quantity } from '../../fixtures/products.json'
+import { haveTrimmedText, parsePrice } from '../../support/utils/text'
 import ProductsPage from '../../pages/ProductsPage'
+import ProductDetailPage from '../../pages/ProductDetailPage'
 import CartPage from '../../pages/CartPage'
 
 // Guest cart: each test starts with fresh cookies, so the cart is always empty at the start.
@@ -36,6 +37,23 @@ describe('Cart', () => {
         CartPage.itemQuantity(id).should(haveTrimmedText('1'))
       })
     })
+  })
+
+  it('adds a product with a chosen quantity and updates the total', () => {
+    ProductDetailPage.visit(detailProductId)
+    ProductDetailPage.addToCart(quantity)
+    ProductsPage.viewCartFromModal()
+
+    CartPage.itemQuantity(detailProductId).should(haveTrimmedText(String(quantity)))
+    CartPage.itemPrice(detailProductId)
+      .invoke('text')
+      .then((price) => {
+        CartPage.itemTotal(detailProductId)
+          .invoke('text')
+          .then((total) => {
+            expect(parsePrice(total)).to.eq(parsePrice(price) * quantity)
+          })
+      })
   })
 
   it('removes a product from the cart', () => {

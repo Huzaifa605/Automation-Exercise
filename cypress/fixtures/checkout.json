@@ -1,0 +1,11 @@
+{
+  "productId": 1,
+  "comment": "Please leave the parcel at the front desk.",
+  "card": {
+    "nameOnCard": "Test User",
+    "number": "4111111111111111",
+    "cvc": "123",
+    "expiryMonth": "12",
+    "expiryYear": "2030"
+  }
+}
