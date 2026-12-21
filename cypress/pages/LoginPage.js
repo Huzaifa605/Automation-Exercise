@@ -1,39 +1,29 @@
-class LoginPage {
+const LoginPage = {
+  visit: () => cy.visit('/login'),
 
-  emailInput() {
-    return cy.get('[data-qa="login-email"]')
-  }
+  // Login form
+  loginEmail: () => cy.get('[data-qa="login-email"]'),
+  loginPassword: () => cy.get('[data-qa="login-password"]'),
+  loginButton: () => cy.get('[data-qa="login-button"]'),
+  loginError: () => cy.contains('.login-form p', 'Your email or password is incorrect!'),
 
-  passwordInput() {
-    return cy.get('[data-qa="login-password"]')
-  }
+  // Signup form
+  signupName: () => cy.get('[data-qa="signup-name"]'),
+  signupEmail: () => cy.get('[data-qa="signup-email"]'),
+  signupButton: () => cy.get('[data-qa="signup-button"]'),
+  signupError: () => cy.contains('.signup-form p', 'Email Address already exist!'),
 
-  loginButton() {
-    return cy.get('[data-qa="login-button"]')
-  }
-
-  logoutButton() {
-    return cy.get('a[href="/logout"]')
-  }
-
-  loggedInUsername(userName) {
-    return cy.contains(userName)
-  }
-
-  loginErrorMessage() {
-    return cy.contains('Your email or password is incorrect')
-  }
-
-  errorMessage() {
-    return cy.get('.error')
-  }
-
-  fillLoginFormAndSubmit(user) {
-    this.emailInput().type(user.email)
-    this.passwordInput().type(user.password)
+  login(user) {
+    this.loginEmail().type(user.email)
+    this.loginPassword().type(user.password, { log: false })
     this.loginButton().click()
-  }
+  },
 
+  startSignup(user) {
+    this.signupName().type(user.name)
+    this.signupEmail().type(user.email)
+    this.signupButton().click()
+  },
 }
 
-export default new LoginPage()
+export default LoginPage

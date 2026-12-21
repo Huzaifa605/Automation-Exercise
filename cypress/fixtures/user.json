@@ -1,0 +1,16 @@
+{
+  "title": "Mr",
+  "name": "Test User",
+  "password": "Test@12345",
+  "birth": { "day": "10", "month": "May", "year": "1995" },
+  "firstName": "Test",
+  "lastName": "User",
+  "company": "Example Co",
+  "address1": "221 Example Street",
+  "address2": "Suite 4",
+  "country": "Canada",
+  "state": "Ontario",
+  "city": "Toronto",
+  "zipcode": "M5V 2T6",
+  "mobile": "4165550100"
+}

@@ -1,36 +1,29 @@
-class ProductsPage {
+const card = (id) => cy.get(`.productinfo a.add-to-cart[data-product-id="${id}"]`).parent()
 
-  loginButton() {
-    return cy.get('.navbar-nav').children().eq(3)
-  }
+const ProductsPage = {
+  visit: () => cy.visit('/products'),
+  heading: () => cy.contains('h2.title', 'All Products'),
+  productCards: () => cy.get('.features_items .product-image-wrapper'),
+  productNames: () => cy.get('.features_items .productinfo p'),
 
-  productItems() {
-    return cy.get('.single-products')
-  }
-  continueButton() {
-    return cy.get('.close-modal')
-  }
+  cardName: (id) => card(id).find('p'),
+  cardPrice: (id) => card(id).find('h2'),
 
-  productName(productElement) {
-    return cy.wrap(productElement).find('.productinfo p.name')
-  }
+  cartModal: () => cy.get('#cartModal'),
 
-  productPrice(productElement) {
-    return cy.wrap(productElement).find('.productinfo p.price')
-  }
+  addToCart(id) {
+    cy.get(`.productinfo a.add-to-cart[data-product-id="${id}"]`).click()
+    this.cartModal().should('be.visible')
+  },
 
-  addToCartButton(productElement) {
-    return cy.wrap(productElement).find('.add-to-cart')
-  }
+  continueShopping() {
+    cy.get('#cartModal .close-modal').click()
+    this.cartModal().should('not.be.visible')
+  },
 
-  productByName(name) {
-    return cy.get('.product').contains(name).parents('.product')
-  }
-
-  addProductToCartByName(name) {
-    this.productByName(name).find('.add-to-cart').click()
-  }
-
+  viewCartFromModal() {
+    cy.get('#cartModal a[href="/view_cart"]').click()
+  },
 }
 
-export default new ProductsPage()
+export default ProductsPage
