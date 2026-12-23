@@ -1,0 +1,7 @@
+{
+  "name": "Test User",
+  "email": "qa.contact@example.com",
+  "subject": "Question about an order",
+  "message": "Hello, I would like to know the delivery time for my order.",
+  "attachment": "cypress/fixtures/files/contact-attachment.txt"
+}

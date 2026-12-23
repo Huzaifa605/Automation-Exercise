@@ -1,36 +1,16 @@
-class CartPage {
+const row = (id) => cy.get(`#product-${id}`)
 
-
-  cartLink() {
-    return cy.get('.navbar-nav').find('a[href="/view_cart"]')
-  }
-
-  cartItems() {
-    return cy.get('.cart_product')
-  }
-  deleteCartItem() {
-    return cy.get('.cart_delete')
-  }
-
-  cartItemName() {
-    return cy.get('.cart_description') 
-  }
-
-  deleteFirstItem() {
-    return  cy.get('.cart_quantity_delete').first().click({ force: true })
-  }
-  cartItemPrice() {
-    return cy.get('.cart_price')
-  }
-
-  removeItemButton(cartItem) {
-    return cy.wrap(cartItem).find('.remove-item')
-  }
-
-  emptyCartMessage() {
-    return cy.contains('Your cart is empty')
-  }
-
+const CartPage = {
+  visit: () => cy.visit('/view_cart'),
+  rows: () => cy.get('#cart_info_table tbody tr[id^="product-"]'),
+  row,
+  itemName: (id) => row(id).find('.cart_description h4 a'),
+  itemPrice: (id) => row(id).find('.cart_price p'),
+  itemQuantity: (id) => row(id).find('.cart_quantity button'),
+  itemTotal: (id) => row(id).find('.cart_total_price'),
+  removeButton: (id) => cy.get(`a.cart_quantity_delete[data-product-id="${id}"]`),
+  emptyCartMessage: () => cy.get('#empty_cart'),
+  proceedToCheckout: () => cy.contains('a.check_out', 'Proceed To Checkout'),
 }
 
-export default new CartPage()
+export default CartPage

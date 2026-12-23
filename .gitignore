@@ -1,0 +1,22 @@
+# Dependencies
+node_modules/
+
+# Cypress artifacts
+cypress/reports/
+cypress/videos/
+cypress/screenshots/
+cypress/downloads/
+
+# Environment
+.env
+.env.*
+
+# Logs
+*.log
+npm-debug.log*
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/

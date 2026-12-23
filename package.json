@@ -1,15 +1,33 @@
 {
   "name": "automation-exercise",
   "version": "1.0.0",
-  "main": "index.js",
+  "description": "Cypress end-to-end and API tests for the automationexercise.com practice site",
+  "author": "Huzaifa Khalid",
+  "license": "ISC",
+  "engines": {
+    "node": ">=20"
+  },
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1"
+    "test": "cypress run",
+    "test:headed": "cypress run --headed",
+    "test:ui": "cypress run --spec 'cypress/e2e/ui/**/*.cy.js'",
+    "test:api": "cypress run --spec 'cypress/e2e/api/**/*.cy.js'",
+    "cy:open": "cypress open",
+    "lint": "eslint .",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "report": "open-cli cypress/reports/index.html"
   },
   "keywords": [],
-  "author": "",
-  "license": "ISC",
-  "description": "",
   "devDependencies": {
-    "cypress": "^15.8.1"
+    "@eslint/js": "^10.0.1",
+    "cypress": "^15.8.1",
+    "cypress-mochawesome-reporter": "^5.0.0",
+    "eslint": "^10.17.0",
+    "eslint-config-prettier": "^10.2.0",
+    "eslint-plugin-cypress": "^7.3.0",
+    "globals": "^17.15.0",
+    "open-cli": "^9.0.0",
+    "prettier": "^3.10.3"
   }
 }
