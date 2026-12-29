@@ -114,5 +114,5 @@ The [GitHub Actions workflow](.github/workflows/ci.yml) runs on every push and p
 
 **Huzaifa Khalid**: QA Automation Engineer
 
-- LinkedIn: [linkedin.com/in/your-profile](https://www.linkedin.com/in/mhuzaifa-khalid)
+- LinkedIn: [linkedin.com/in/mhuzaifa-khalid](https://www.linkedin.com/in/mhuzaifa-khalid)
 - Website: [sepivex.com](https://sepivex.com)
